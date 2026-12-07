@@ -1,0 +1,11 @@
+{
+  "contrato": "fx_ml.m2_conjunto", "version": "1.0", "origen": "pc4_ml.v_dataset_pendientes (point-in-time, PC4)",
+  "grano": "linea PENDIENTE x instante", "clave": ["clave", "instante"],
+  "objetivo": "riesgo = 1 - objetivo_activada; NULL en INFERENCIA (censurada)",
+  "predictores": ["socio_id", "turno", "campana_id", "plan_id", "tipo_operacion", "tipo_entrega", "renta_mensual",
+                  "dias_pendiente", "tasa_activacion_asesor", "tasa_nula", "contactos_efectivos_asesor_7d"],
+  "particiones": {"ENTRENAMIENTO": "instante TV-C0", "VALIDACION": "instante TV-C1, 1.a mitad por fecha_registro",
+                  "PRUEBA": "instante TV-C1, 2.a mitad", "INFERENCIA": "instante C0"},
+  "ausencias": {"tasa_activacion_asesor": "NULL si el asesor no tiene cohorte madura; se agrega tasa_nula y BigQuery ML imputa la media",
+                "socio_id/supervisor_id/turno": "DESCONOCIDO / SIN_DATO", "tipo_entrega": "SIN_DATO"}
+}

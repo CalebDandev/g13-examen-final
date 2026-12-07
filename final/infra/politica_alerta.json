@@ -1,0 +1,18 @@
+{
+  "displayName": "G13 FX alerta de modelo",
+  "combiner": "OR",
+  "conditions": [
+    {
+      "displayName": "Entrada ERROR en el log __LOG__",
+      "conditionMatchedLog": {
+        "filter": "logName=\"projects/__PROYECTO__/logs/__LOG__\" AND severity>=ERROR"
+      }
+    }
+  ],
+  "alertStrategy": {"notificationRateLimit": {"period": "300s"}, "autoClose": "604800s"},
+  "notificationChannels": ["__CANAL__"],
+  "documentation": {
+    "content": "Alerta del monitoreo de modelos del examen final G13 (SI807-U). Revisar fx_bi.v_alertas: la fila indica indicador, umbral, accion y responsable (Analista BI de la Jefatura de Televentas).",
+    "mimeType": "text/markdown"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "contrato": "fx_ml.m1_serie", "version": "1.0", "origen": "pc4_curated.fact_venta_linea + dim_asesor (mismo candidato)",
+  "grano": "particion x tramo x socio_id x fecha", "clave": ["particion", "tramo", "socio_id", "fecha"],
+  "campos": [
+    {"nombre": "particion", "dominio": ["VALIDACION", "PRUEBA", "PRODUCCION"]},
+    {"nombre": "tramo", "dominio": ["AJUSTE", "REAL"]},
+    {"nombre": "corte_fuente", "regla": "AJUSTE = corte del instante; REAL = primer corte que cubre la fecha"},
+    {"nombre": "instante", "tipo": "DATETIME"},
+    {"nombre": "socio_id", "dominio": ["SOC01", "SOC02", "SOC03", "SOC04"]},
+    {"nombre": "fecha", "tipo": "DATE", "regla": "fecha_registro en America/Lima; dias sin ventas = 0"},
+    {"nombre": "y", "tipo": "FLOAT64", "regla": "lineas registradas >= 0, sin nulos"},
+    {"nombre": "h", "tipo": "INT64", "regla": "dias desde la fecha de corte de negocio (<= 0 en AJUSTE)"}
+  ]
+}

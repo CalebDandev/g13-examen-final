@@ -1,0 +1,4 @@
+config_cuentas.json
+resultados/*/
+__pycache__/
+*.pyc

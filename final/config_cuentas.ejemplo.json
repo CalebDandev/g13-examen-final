@@ -1,0 +1,5 @@
+{
+  "_doc": "Copiar como config_cuentas.json (excluido del repositorio). No subir correos reales al repositorio.",
+  "lectores_bi": ["user:supervisor@dominio", "user:restringido.soc01@dominio"],
+  "correo_alertas": "responsable.bi@dominio"
+}

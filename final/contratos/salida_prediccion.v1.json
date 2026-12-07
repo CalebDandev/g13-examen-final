@@ -1,0 +1,30 @@
+{
+  "contrato": "fx_ml.pred_salida", "version": "1.0",
+  "clave_logica": "tarea|version_modelo|entidad|instante_prediccion|horizonte_dias",
+  "campos": [
+    {"nombre": "clave_logica", "tipo": "STRING", "obligatorio": true, "unico_por_run": true},
+    {"nombre": "run_id", "tipo": "STRING", "obligatorio": true},
+    {"nombre": "intento", "tipo": "INT64", "obligatorio": true},
+    {"nombre": "tarea", "tipo": "STRING", "obligatorio": true, "dominio": ["M1", "M2"]},
+    {"nombre": "modelo", "tipo": "STRING", "obligatorio": true},
+    {"nombre": "version_modelo", "tipo": "STRING", "obligatorio": true},
+    {"nombre": "entidad", "tipo": "STRING", "obligatorio": true, "descripcion": "M1: socio_id; M2: clave de linea id_venta|id_item"},
+    {"nombre": "socio_id", "tipo": "STRING", "obligatorio": true, "dominio": ["SOC01", "SOC02", "SOC03", "SOC04"]},
+    {"nombre": "instante_prediccion", "tipo": "DATETIME", "obligatorio": true, "zona": "America/Lima"},
+    {"nombre": "horizonte_dias", "tipo": "INT64", "obligatorio": true},
+    {"nombre": "fecha_objetivo", "tipo": "DATE", "obligatorio": true},
+    {"nombre": "corte_entrada", "tipo": "STRING", "obligatorio": true, "regla": "corte publicado y conocido antes del instante"},
+    {"nombre": "conjunto_version", "tipo": "STRING", "obligatorio": true},
+    {"nombre": "valor_estimado", "tipo": "FLOAT64", "obligatorio": "M1", "regla": ">= 0"},
+    {"nombre": "limite_inferior", "tipo": "FLOAT64", "obligatorio": false},
+    {"nombre": "limite_superior", "tipo": "FLOAT64", "obligatorio": false},
+    {"nombre": "probabilidad", "tipo": "FLOAT64", "obligatorio": "M2", "regla": "[0,1]"},
+    {"nombre": "clase_predicha", "tipo": "INT64", "obligatorio": "M2", "dominio": [0, 1]},
+    {"nombre": "umbral", "tipo": "FLOAT64", "obligatorio": "M2"},
+    {"nombre": "prioridad", "tipo": "INT64", "obligatorio": "M2"},
+    {"nombre": "huella_entrada", "tipo": "STRING", "obligatorio": true, "regla": "SHA-256 de version + corte + parametros + filas de entrada"},
+    {"nombre": "generado_en", "tipo": "TIMESTAMP", "obligatorio": true}
+  ],
+  "validaciones_bloqueantes": ["ESQUEMA_NO_NULOS", "ESQUEMA_DOMINIO", "UNICIDAD_CLAVE_LOGICA", "COBERTURA", "COBERTURA_SEGMENTOS", "CORRESPONDENCIA_CORTE", "VERSION_UNICA"],
+  "estados": ["CANDIDATA", "LISTA", "BLOQUEADA", "PUBLICADA", "SIN_CAMBIOS", "REEMPLAZADA", "RETIRADA", "RESTAURADA"]
+}

@@ -1,0 +1,214 @@
+{
+  "_doc": "Configuracion del examen final G13 (SI807-U). Unico archivo a editar antes de ejecutar. No guardar correos personales ni llaves aqui: las cuentas van en config_cuentas.json (excluido del repositorio).",
+  "version_solucion": "FX v1.0",
+  "proyecto": "peerless-trees-515621-f2",
+  "region": "southamerica-west1",
+  "bucket": "g13-pc3-raw-peerless-trees-515621-f2",
+  "prefijo_gcs": "final",
+  "etiqueta_proyecto": "g13-final",
+  "entornos": {
+    "principal": {
+      "ml": "fx_ml",
+      "control": "fx_control",
+      "bi": "fx_bi"
+    },
+    "prueba": {
+      "ml": "fxt_ml",
+      "control": "fxt_control",
+      "bi": "fxt_bi"
+    }
+  },
+  "fuentes_pc4": {
+    "curated": "pc4_curated",
+    "control": "pc4_control",
+    "bi": "pc4_bi",
+    "ml": "pc4_ml",
+    "vista_kpi": "v_kpi_mes_por_corte",
+    "vista_dataset": "v_dataset_pendientes",
+    "tabla_acceso": "acceso_segmento"
+  },
+  "mapeo_columnas": {
+    "_doc": "Nombres de columnas de los objetos PC4. Verificar con: python3 fx/verificar_fuentes.py. Si alguno difiere, corregir solo aqui.",
+    "VL_CAND": "corte_id",
+    "VL_ID_VENTA": "id_venta",
+    "VL_ID_ITEM": "id_item",
+    "VL_FECHA_REG": "fecha_registro",
+    "VL_ASESOR": "asesor_id",
+    "VL_ACTIVADA": "flag_activada",
+    "VL_MADURA": "flag_cohorte_madura",
+    "LL_CAND": "corte_id",
+    "LL_ID": "id_llamada",
+    "LL_FECHA": "fecha_llamada",
+    "LL_ASESOR": "asesor_id",
+    "LL_EFECTIVO": "flag_contacto_efectivo",
+    "DA_CAND": "corte_id",
+    "DA_ASESOR": "asesor_id",
+    "DA_SOCIO": "socio_id",
+    "DA_DESDE": "vigente_desde",
+    "DA_HASTA": "vigente_hasta",
+    "DA_ANULADA": "anulada",
+    "DS_CLAVE": "clave",
+    "DS_INSTANTE": "instante_prediccion",
+    "DS_CORTE_INSTANTE": "corte_instante",
+    "DS_FECHA_REG": "fecha_registro",
+    "DS_OBJETIVO": "objetivo_activada",
+    "DS_FECHA_OBS": "fecha_observacion_objetivo",
+    "DS_SOCIO": "socio_id",
+    "DS_SUPERVISOR": "supervisor_id",
+    "DS_TURNO": "turno",
+    "DS_CAMPANA": "campana_id",
+    "DS_PLAN": "plan_id",
+    "DS_TIPO_OP": "tipo_operacion",
+    "DS_RENTA": "renta_mensual",
+    "DS_ENTREGA": "tipo_entrega",
+    "DS_DIAS_PEND": "dias_pendiente",
+    "DS_TASA_ASESOR": "tasa_activacion_asesor",
+    "DS_CONTACTOS_7D": "contactos_efectivos_asesor_7d",
+    "KP_CORTE": "corte",
+    "KP_MES": "mes",
+    "KP_SOCIO": "socio_id",
+    "KP_KPI01": "kpi01_conversion_pct",
+    "KP_KPI02": "kpi02_activacion_pct"
+  },
+  "cortes": [
+    {
+      "corte": "TV-C0",
+      "cand_id": "PC3-TV-C0",
+      "conocido_desde": "2026-07-01 06:00:00",
+      "fecha_corte_negocio": "2026-06-30",
+      "instante_prediccion": true
+    },
+    {
+      "corte": "TV-C1",
+      "cand_id": "PC3-TV-C1",
+      "conocido_desde": "2026-08-01 06:00:00",
+      "fecha_corte_negocio": "2026-07-31",
+      "instante_prediccion": true
+    },
+    {
+      "corte": "TV-C2",
+      "cand_id": "PC3-TV-C2",
+      "conocido_desde": "2026-08-03 06:00:00",
+      "fecha_corte_negocio": "2026-07-31",
+      "instante_prediccion": false
+    },
+    {
+      "corte": "C0",
+      "cand_id": "PC3-TV-C3",
+      "conocido_desde": "2026-09-01 06:00:00",
+      "fecha_corte_negocio": "2026-08-31",
+      "instante_prediccion": true
+    },
+    {
+      "corte": "C1",
+      "cand_id": "OP-L1-I1",
+      "conocido_desde": "2026-09-05 06:00:00",
+      "fecha_corte_negocio": "2026-08-31",
+      "instante_prediccion": false
+    },
+    {
+      "corte": "C2",
+      "cand_id": "OP-L2-I2",
+      "conocido_desde": "2026-09-08 06:00:00",
+      "fecha_corte_negocio": "2026-08-31",
+      "instante_prediccion": false
+    }
+  ],
+  "zona_horaria": "America/Lima",
+  "m1": {
+    "tarea": "M1",
+    "nombre": "Pronostico diario de lineas vendidas registradas por socio",
+    "unidad": "socio_id x fecha_registro (dia)",
+    "magnitud": "lineas_registradas",
+    "inicio_serie": "2026-04-01",
+    "horizonte_dias": 31,
+    "corte_validacion": "TV-C0",
+    "corte_real_validacion": "TV-C1",
+    "corte_prueba": "TV-C1",
+    "corte_real_prueba": "C0",
+    "corte_produccion": "C2",
+    "horizonte_produccion_dias": 30,
+    "configuraciones": {
+      "A": "model_type='ARIMA_PLUS', time_series_timestamp_col='fecha', time_series_data_col='y', time_series_id_col='socio_id', data_frequency='DAILY', auto_arima=TRUE",
+      "B": "model_type='ARIMA_PLUS', time_series_timestamp_col='fecha', time_series_data_col='y', time_series_id_col='socio_id', data_frequency='DAILY', auto_arima=TRUE, holiday_region='PE'"
+    },
+    "segmento_critico": "SOC04",
+    "baldes_horizonte": [
+      [
+        1,
+        7
+      ],
+      [
+        8,
+        14
+      ],
+      [
+        15,
+        21
+      ],
+      [
+        22,
+        31
+      ]
+    ]
+  },
+  "m2": {
+    "tarea": "M2",
+    "nombre": "Riesgo de no activacion a 30 dias de una linea PENDIENTE",
+    "tipo": "clasificacion",
+    "clase_positiva": "riesgo_no_activacion = 1 - objetivo_activada",
+    "horizonte_dias": 30,
+    "instante_entrenamiento": "TV-C0",
+    "instante_validacion_prueba": "TV-C1",
+    "fraccion_validacion": 0.5,
+    "instante_inferencia": "C0",
+    "capacidad_seguimiento": 0.3,
+    "configuraciones": {
+      "A": "model_type='LOGISTIC_REG', input_label_cols=['riesgo'], data_split_method='NO_SPLIT', l2_reg=0.0, max_iterations=50, enable_global_explain=TRUE",
+      "B": "model_type='LOGISTIC_REG', input_label_cols=['riesgo'], data_split_method='NO_SPLIT', l2_reg=1.0, max_iterations=50, enable_global_explain=TRUE"
+    },
+    "regla_referencia": "riesgo si tasa_activacion_asesor < 0.65 o es NULL; el orden dentro de la capacidad es tasa ascendente y dias_pendiente descendente",
+    "segmento_critico": "SOC04"
+  },
+  "protocolo": {
+    "_doc": "Declarado ANTES de abrir la prueba reservada. fx/run_final.py registra su huella en fx_control.protocolo y la etapa de prueba se niega a correr si la huella cambio.",
+    "M1": {
+      "metrica_principal": "MAE (lineas/dia) en la ventana de prueba 2026-08-01..2026-08-31, todos los socios",
+      "referencia_principal": "R1 estacional semanal (mismo dia de la ultima semana observada)",
+      "referencia_secundaria": "R2 persistencia del nivel (promedio de los ultimos 7 dias)",
+      "criterio_aceptacion": "MAE_M1 <= 0.95 * MAE_R1 en el total y MAE_M1 <= 1.05 * MAE_R1 en SOC04",
+      "segmento_critico": "SOC04",
+      "decision": "Jefatura de Televentas (A02) dimensiona la base asignada y los turnos por socio del mes siguiente"
+    },
+    "M2": {
+      "metrica_principal": "Precision en la capacidad (precision@30%) para la clase riesgo_no_activacion en la prueba reservada",
+      "metricas_secundarias": [
+        "recall en la capacidad",
+        "AUC ROC",
+        "matriz de confusion al umbral de validacion"
+      ],
+      "referencia": "Regla operativa por tasa de activacion del asesor (KPI-02 < 65 %, umbral de la PC3)",
+      "criterio_aceptacion": "precision@30%_M2 >= precision@30%_regla + 0.05 y >= prevalencia + 0.10",
+      "segmento_critico": "SOC04",
+      "decision": "Backoffice de activaciones (A06) prioriza la llamada de seguimiento de las lineas PENDIENTES con mayor riesgo"
+    }
+  },
+  "publicacion": {
+    "cobertura_minima_m1": 1.0,
+    "cobertura_minima_m2": 0.98,
+    "socios_esperados": [
+      "SOC01",
+      "SOC02",
+      "SOC03",
+      "SOC04"
+    ]
+  },
+  "monitoreo": {
+    "frescura_max_dias": 35,
+    "cobertura_min": 0.98,
+    "psi_max": 0.25,
+    "degradacion_max_vs_referencia": 0.0,
+    "responsable": "Analista BI de la Jefatura de Televentas (A02)",
+    "nombre_log_alertas": "g13-fx-alertas"
+  }
+}
