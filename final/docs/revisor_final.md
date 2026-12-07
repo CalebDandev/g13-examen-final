@@ -1,6 +1,6 @@
 # Ejercicio con revisor de negocio (F8)
 
-Fecha: domingo 06/12/2026  ·  Revisor: Caleb Romero (G13)  ·  Corte fijado: C2  ·  Rol asumido: Jefatura de Televentas / Backoffice
+Fecha: domingo 06/12/2026, 11:50 p. m.  ·  Revisor: Caleb Romero (G13)  ·  Corte fijado: C2  ·  Rol asumido: Jefatura de Televentas / Backoffice
 Tablero: «G13 Examen final · BI y analítica predictiva (Claro televentas)», página Predicciones (Looker Studio)
 
 | # | Tarea | Selección | Respuesta del revisor | ¿Sin ayuda? |
